@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista książek</title>
+</head>
+<body>
+    <h1>Lista książek</h1>
+
+    <form method="get">
+        <input type="text" name="author" placeholder="Filtruj po autorze">
+        <button type="submit">Filtruj</button>
+    </form>
+
+    <a href="{% url 'book-add' %}">Dodaj książkę</a>
+
+    <ul>
+        {% for book in books %}
+            <li>
+                <strong>{{ book.title }}</strong> – {{ book.author }} ({{ book.publication_date }})
+
+                <a href="{% url 'book-edit' book.pk %}">Edytuj</a>
+                <a href="{% url 'book-delete' book.pk %}">Usuń</a>
+            </li>
+        {% empty %}
+            <li>Brak książek w bazie.</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

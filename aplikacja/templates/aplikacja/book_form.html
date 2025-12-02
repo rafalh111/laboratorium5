@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Formularz książki</title>
+</head>
+<body>
+    <h1>{{ view.object|default:'Nowa książka' }}</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Zapisz</button>
+    </form>
+
+    <a href="{% url 'book-list' %}">Powrót</a>
+</body>
+</html>
